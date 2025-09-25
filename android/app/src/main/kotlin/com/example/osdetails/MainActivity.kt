@@ -19,7 +19,7 @@ class MainActivity : FlutterActivity(){
     
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-        MethodChannel(flutterEngine.dartExecutor.binaryMessanger, CHANNEL).setMethodCallHandler {
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler {
             call, result ->
             if(call.method == "getOsDetails") {
                 val osDetails = getOsDetails()
@@ -28,7 +28,8 @@ class MainActivity : FlutterActivity(){
                 result.notImplemented()
             }
         }
-        getOsDetails():Map<String, String> {
+    }
+    private fun getOsDetails():Map<String, String> {
             val osDetails = HashMap<String, String>()
             osDetails["title"] = "OS Details"
             osDetails["osVersion"] = android.os.Build.VERSION.RELEASE ?: "Unknown"
@@ -37,6 +38,5 @@ class MainActivity : FlutterActivity(){
             osDetails["model"] = android.os.Build.MODEL ?: "Unknown"
             osDetails["product"] = android.os.Build.PRODUCT ?: "Unknown"
             return osDetails
-        }
     }
 }

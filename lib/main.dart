@@ -11,11 +11,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Get your phone details',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      home: const MyHomePage(title: 'Get your phone details'),
     );
   }
 }
@@ -35,9 +35,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   Future<Map<String, dynamic>> getOsDetails() async {
     try {
-      final Map<String, dynamic> result = await platform.invokeMethod(
-        'getOsDetails',
-      );
+      final Map<String, dynamic> result =
+          await platform.invokeMapMethod('getOsDetails') ?? {};
       osDetails = result;
       print(result);
       return result;
@@ -63,7 +62,19 @@ class _MyHomePageState extends State<MyHomePage> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[],
+          children: <Widget>[
+            for (var entry in osDetails.entries)
+              ListTile(
+                leading: Text(
+                  '${entry.key}:',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+                title: Text('${entry.value}'),
+              ),
+          ],
         ),
       ),
     );
